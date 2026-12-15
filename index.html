@@ -112,6 +112,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .cre-b { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .cre-b > small { font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--c); line-height: 1.3; }
 .cre-b dl { margin: 0; display: grid; grid-template-columns: 1fr auto; row-gap: 4px; font-size: 12px; }
+.cre-b .cre-n { font-size: 12.5px; font-weight: 800; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
 .cre-b dt { color: var(--muted); }
 .cre-b dd { margin: 0; font-weight: 800; text-align: right; }
 
@@ -252,7 +253,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
   <footer class="box conf mt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Información confidencial.</b> Elaborado por CCCP UM Nicaragua para Toña. Uso interno; no distribuir sin autorización.</span></footer>
 </div>
 
-<script src="datos.js?v=4"></script>
+<script src="datos.js?v=5"></script>
 <script src="datos26.js?v=1"></script>
 <script src="hallazgos.js?v=1"></script>
 <script>
@@ -415,7 +416,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
       .concat(X.creativos.filter((c) => c.canal === 'Meta' && c.img).map((c) => ({ img: c.img, nombre: c.nombre, camp: XN[c.camp], col: XCOL[c.camp], imp: c.imp, desde: c.desde, hasta: c.hasta, k: c.camp + '|' + c.nombre.replace(/(^|_)(IG|FB)(?=_|$)/g, '') })));
     const top8 = all.sort((a, b) => b.imp - a.imp).filter((c) => !seen.has(c.img) && !seen.has(c.k) && seen.add(c.img) && seen.add(c.k)).slice(0, 8);
     document.getElementById('cres').innerHTML = top8.map((c, i) => `<article class="cre" style="--c:${c.col}"><div class="cre-img" style="background-image:url('${esc(c.img)}')" role="img" aria-label="${esc(c.nombre)}"><i>#${i + 1}</i><em style="--pc:#1877f2">Meta</em></div>
-        <div class="cre-b"><small>${esc(c.camp)}</small><dl><dt>Impresiones</dt><dd class="num">${F.int(c.imp)}</dd>${c.inter != null && c.inter >= 100 ? `<dt>Interacciones</dt><dd class="num">${F.int(c.inter)}</dd>` : ''}<dt>Fechas</dt><dd>${rg(c.desde, c.hasta)}</dd></dl></div></article>`).join('');
+        <div class="cre-b"><small>${esc(c.camp)}</small><b class="cre-n">${esc(c.nombre.replace(/_/g, ' '))}</b><dl><dt>Impresiones</dt><dd class="num">${F.int(c.imp)}</dd>${c.inter != null && c.inter >= 100 ? `<dt>Interacciones</dt><dd class="num">${F.int(c.inter)}</dd>` : ''}<dt>Fechas</dt><dd>${rg(c.desde, c.hasta)}</dd></dl></div></article>`).join('');
     const yt = X.creativos.filter((c) => c.canal === 'Google').sort((a, b) => b.views - a.views).slice(0, 4);
     document.getElementById('cres-yt').innerHTML = yt.map((c, i) => `<a class="cre" href="https://www.youtube.com/watch?v=${esc(c.video)}" target="_blank" rel="noopener" style="--c:${XCOL[c.camp]};text-decoration:none;color:inherit"><div class="cre-img" style="background-image:url('https://i.ytimg.com/vi/${esc(c.video)}/hqdefault.jpg')" role="img" aria-label="Video de YouTube"><i>#${i + 1}</i><em style="--pc:#e62117">YouTube</em></div>
         <div class="cre-b"><small>${esc(XN[c.camp])}</small><b class="yt-t" data-yt="${esc(c.video)}" style="font-size:12.5px;line-height:1.3">Video de YouTube</b><dl><dt>Views</dt><dd class="num">${F.int(c.views)}</dd><dt>Fechas</dt><dd>${rg(c.desde, c.hasta)}</dd></dl></div></a>`).join('');
