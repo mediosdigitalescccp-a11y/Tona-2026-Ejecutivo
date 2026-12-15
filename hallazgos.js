@@ -114,6 +114,6 @@ window.HALLAZGOS = function () {
       'Concentrar los picos de inversión de jueves a sábado y construir el calendario 2027 alrededor de los momentos de consumo con mayor respuesta.'],
     ['Engagement', C.v,
       `Por campaña, la tasa de interacción en Meta es de ${erC.map((c) => `<b>${pct(c.er)}</b> en ${c.n}`).join(', ').replace(/, ([^,]*)$/, ' y $1')}. Las campañas con contenido de evento y participación superan a las de cobertura masiva, cuyo rol principal es el alcance.`,
-      'Medir cada campaña con el KPI de su objetivo: alcance y frecuencia para awareness; tasa de interacción, comentarios y reproducciones para engagement.'],
+      'Evaluar cada campaña con el KPI de su objetivo: alcance y frecuencia en las de awareness, y tasa de interacción, comentarios y reproducciones en las de engagement.'],
   ];
 };
