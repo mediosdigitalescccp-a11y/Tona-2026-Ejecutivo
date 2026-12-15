@@ -224,7 +224,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
 
   <section class="charts2 mt" aria-label="Gráficos de Toña 2026">
     <div class="box ch" id="c-mi-box"><h2 class="st">Inversión por mes <small>Meta y Google</small></h2><div class="keys" id="c-mi-k"></div><div id="c-mi"></div></div>
-    <div class="box ch" id="c-ar-box"><h2 class="st">Alcance por campaña <small>Meta y Google</small></h2><div class="keys"><span><i style="--c:#1877f2"></i>Meta · alcance</span><span><i style="--c:#d0201b"></i>Google · usuarios únicos</span></div><div class="gb" id="c-ar"></div><p class="note">Destapa la Lata: promedio mensual. Activaciones: promedio por campaña.</p></div>
+    <div class="box ch" id="c-ar-box"><h2 class="st">Alcance por campaña <small>Meta y Google</small></h2><div class="keys"><span><i style="--c:#1877f2"></i>Meta · alcance</span><span><i style="--c:#d0201b"></i>Google · usuarios únicos</span></div><div class="gb" id="c-ar"></div><p class="note">Destapa la Lata: promedio mensual. Celebremos Nicaragua en Google: usuarios únicos de YouTube, promedio por etapa. Activaciones: promedio por campaña.</p></div>
   </section>
 
   <h2 class="div mt"><span>Activaciones de marca</span><small>Boost de contenido, Astro Awards, Día de la Cerveza, Toña Sabor y conciertos · solo Meta</small></h2>
@@ -256,9 +256,9 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
   <footer class="box conf mt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Información confidencial.</b> Elaborado por CCCP UM Nicaragua para Toña. Uso interno; no distribuir sin autorización.</span></footer>
 </div>
 
-<script src="datos.js?v=6"></script>
-<script src="datos26.js?v=1"></script>
-<script src="hallazgos.js?v=1"></script>
+<script src="datos.js?v=7"></script>
+<script src="datos26.js?v=2"></script>
+<script src="hallazgos.js?v=2"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -357,17 +357,17 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
     google: '<svg viewBox="0 0 28 20" aria-hidden="true"><rect x="1" y="1" width="26" height="18" rx="5" fill="currentColor"/><path d="M11.5 6v8l6.5-4z" fill="#fff"/></svg>' };
   const xs = (can) => { const rs = XR.filter((r) => r.canal === can); return { imp: sum(rs, 'imp'), inter: sum(rs, 'inter'), views: sum(rs, 'views'), clics: sum(rs, 'clics'), costo: sum(rs, 'costo') }; };
   const XM = xs('Meta'), XG = xs('Google'), bM = [...XC].sort((a, b) => b.meta.alc - a.meta.alc)[0], bG = [...XC].filter((c) => c.google).sort((a, b) => b.google.alc - a.google.alc)[0];
-  const aL = (t, k) => (k === 'google' ? 'usuarios únicos' : 'alcance') + (t.alc_tipo === 'mensual' ? ' promedio mensual' : t.alc_tipo === 'promedio' ? ' promedio por campaña' : '');
+  const aL = (t, k) => (k === 'google' ? 'usuarios únicos' + (t.alc_tipo === 'etapa' ? ' YouTube' : '') : 'alcance') + (t.alc_tipo === 'mensual' ? ' promedio mensual' : t.alc_tipo === 'promedio' ? ' promedio por campaña' : t.alc_tipo === 'etapa' ? ' promedio por etapa' : '');
   document.getElementById('plats').innerHTML = `
     <div class="pl meta"><div class="pl-h">${IC.meta}Meta <small>Facebook e Instagram</small></div><div class="pl-g">
       <div><small>Mayor alcance</small><b class="num">${F.int(bM.meta.alc)}</b><span>${esc(bM.nombre)}</span></div><div><small>Impresiones</small><b class="num">${F.int(XM.imp)}</b><span>CPM ${F.usd(XM.costo / XM.imp * 1000)}</span></div>
       <div><small>Interacciones</small><b class="num">${F.int(XM.inter)}</b><span>Tasa ${F.pct1(XM.inter / XM.imp)}</span></div><div><small>Inversión</small><b class="num">${F.usd(XM.costo)}</b><span>${F.int(XM.views)} reproducciones</span></div></div></div>
     <div class="pl google"><div class="pl-h">${IC.google}Google <small>YouTube y Display</small></div><div class="pl-g">
-      <div><small>Mayor alcance (usuarios únicos)</small><b class="num">${F.int(bG.google.alc)}</b><span>${esc(bG.nombre)}</span></div><div><small>Impresiones</small><b class="num">${F.int(XG.imp)}</b><span>CPM ${F.usd(XG.costo / XG.imp * 1000)}</span></div>
+      <div><small>Mayor alcance (usuarios únicos)</small><b class="num">${F.int(bG.google.alc)}</b><span>${esc(bG.nombre)}${bG.google.alc_tipo === 'etapa' ? ' · YouTube, promedio por etapa' : ''}</span></div><div><small>Impresiones</small><b class="num">${F.int(XG.imp)}</b><span>CPM ${F.usd(XG.costo / XG.imp * 1000)}</span></div>
       <div><small>Views</small><b class="num">${F.int(XG.views)}</b><span>Costo por view $${nf(4).format(XG.costo / XG.views)}</span></div><div><small>Inversión</small><b class="num">${F.usd(XG.costo)}</b><span>${F.int(XG.clics)} clics</span></div></div></div>
     <div class="pl tot"><small>Total Toña 2026 · Meta y Google</small><b class="num">${F.int(XM.imp + XG.imp)}</b><span>impresiones</span><b class="num">${F.usd(XM.costo + XG.costo)}</b><span>inversión en plataforma · CPM ${F.usd((XM.costo + XG.costo) / (XM.imp + XG.imp) * 1000)}</span></div>`;
   document.getElementById('camps').innerHTML = XC.map((c) => `<div class="cp" style="--c:${XCOL[c.id]}"><b>${esc(c.nombre)}</b><small>${rg(c.desde, c.hasta)}</small>${['meta', 'google'].map((k) => c[k]
-    ? `<div class="cp-m ${k}"><span>${IC[k]}${k === 'meta' ? 'Meta' : 'Google'}</span><b class="num">${F.int(c[k].alc)}</b><small>${aL(c[k], k)}</small><em>${F.M(c[k].imp)} imp. · ${F.usd(c[k].costo)}</em></div>`
+    ? `<div class="cp-m ${k}"><span>${IC[k]}${k === 'meta' ? 'Meta' : 'Google'}</span><b class="num">${F.int(c[k].alc)}</b><small>${aL(c[k], k)}</small>${c[k].disp_alc ? `<small>Display: <strong style="font-weight:800;color:var(--ink)">${F.int(c[k].disp_alc)}</strong> usuarios únicos (una etapa)</small>` : ''}<em>${F.M(c[k].imp)} imp. · ${F.usd(c[k].costo)}</em></div>`
     : `<div class="cp-m off"><span>${IC[k]}Google</span><small>Solo pauta en Meta</small></div>`).join('')}</div>`).join('');
   // Inversión por mes (barras apiladas por campaña)
   {
