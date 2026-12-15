@@ -238,7 +238,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
   </section>
 
   <section class="box mt" aria-label="Hallazgos estratégicos">
-    <h2 class="st">Hallazgos estratégicos <small>Aprendizajes de Toña 2026 para 2027</small></h2>
+    <h2 class="st">Hallazgos estratégicos <small>Lectura analítica de Toña 2026 y aprendizajes para 2027</small></h2>
     <div class="finds" id="finds"></div>
   </section>
 
@@ -254,6 +254,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
 
 <script src="datos.js?v=4"></script>
 <script src="datos26.js?v=1"></script>
+<script src="hallazgos.js?v=1"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -404,7 +405,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
       ['Orgullo local', 'var(--e4)', `Toña Sabor conecta con cada ciudad: ${sab.map((x) => `${x.city} <b>${F.pct(x.sh)}</b>`).join(', ')} de las impresiones de su campaña quedan en el propio departamento.`, 'Llevar Toña Sabor a nuevos departamentos con pauta segmentada por zona.'],
       ['Momentos de consumo', 'var(--e3)', `De jueves a sábado se concentra el <b>${F.pct(wa / wt)}</b> de las interacciones de las activaciones, en los días previos y de consumo del fin de semana.`, 'Programar los picos de inversión de jueves a sábado.']
     ];
-    document.getElementById('finds').innerHTML = cards.map(([k, c, t, o]) => `<div class="find" style="--c:${c}"><small>${k}</small><p>${t}</p><p class="op"><b>Oportunidad:</b> ${o}</p></div>`).join('');
+    document.getElementById('finds').innerHTML = ((window.HALLAZGOS && window.HALLAZGOS()) || cards).map(([k, c, t, o]) => `<div class="find" style="--c:${c}"><small>${k}</small><p>${t}</p><p class="op"><b>Oportunidad:</b> ${o}</p></div>`).join('');
   }
 
   // Creativos destacados: Meta de todas las campañas (una tarjeta por pieza) y los videos más vistos en YouTube
