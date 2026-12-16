@@ -86,34 +86,40 @@ window.HALLAZGOS = function () {
   /* Engagement por campaña */
   const erC = T.campanas.filter((c) => c.meta).map((c) => ({ n: c.nombre, er: c.meta.inter / c.meta.imp })).sort((a, b) => b.er - a.er);
 
+  /* Audiencias: jóvenes y mayores de 45 */
+  const tAud = ed.reduce((x, e) => x + e.sh, 0);
+  const eAll = Object.values(ag.edad).reduce((x, v) => [x[0] + v[0], x[1] + v[1]], [0, 0]);
+  const jov = ['18-24', '25-34'].map((k) => ag.edad[k] || [0, 0]).reduce((x, v) => [x[0] + v[0], x[1] + v[1]], [0, 0]);
+  const m45 = ['45-54', '55-64', '65+'].map((k) => ag.edad[k] || [0, 0]).reduce((x, v) => [x[0] + v[0], x[1] + v[1]], [0, 0]);
+  const shJov = jov[0] / eAll[0], erM45 = m45[1] / m45[0], erProm = eAll[1] / eAll[0];
+  const mult = er(F.engV) / er(F.engS);
+
   const C = { v: '#0b7a3a', r: '#c8102e', o: '#c98a00', t: '#13808f', m: '#7a4fb8', n: '#e0621f', a: '#1a4fa8' };
+  // [título, color, hallazgo, oportunidad, cifra clave, etiqueta de la cifra]
   return [
-    ['Presencia de marca', C.v,
-      `Toña tuvo pauta <b>${fechas.length}</b> de los <b>${span}</b> días entre el ${fd(ini)} y el ${fd(fin)} (<b>${pct(fechas.length / span, 0)}</b> de continuidad), con presencia en <b>${meses}</b> meses consecutivos. Las ventanas sin pauta más largas fueron ${gapTxt}, entre el cierre de una campaña y el arranque de la siguiente.`,
-      'Cubrir las transiciones entre campañas con contenido de mantenimiento de bajo costo, para no ceder espacio en la conversación de la categoría.'],
+    ['Presencia AON', C.v,
+      `Pauta en <b>${fechas.length}</b> de ${span} días y <b>${meses}</b> meses consecutivos, sosteniendo la marca mientras se activaban Destapa la Lata, el Mundial, la Hípica y Toña Sabor.`,
+      'Mantener la base AON de Toña e integrar sobre ella la activación de otros productos del portafolio.',
+      pct(fechas.length / span, 0), 'de continuidad en el año'],
     ['Reconocimiento', C.r,
-      `${cel.nombre} construyó la mayor cobertura del año: <b>${int(cel.meta.alc)}</b> usuarios en Meta y un promedio de <b>${int(cel.google.alc)}</b> usuarios únicos por etapa en YouTube, con frecuencia acumulada de <b>${cel.meta.frec.toFixed(1)}</b> en ${celSem} semanas.${lataPk ? ` ${lata.nombre} alcanzó su pico en ${MESL[+lataPk[0].slice(5, 7) - 1]}, con <b>${int(lataPk[1])}</b> usuarios en el mes.` : ''}`,
-      'Planificar la frecuencia por etapa (entre 5 y 7 por mes) y medir recordación con un estudio de brand lift en la campaña principal de 2027.'],
+      `${cel.nombre} construyó la mayor cobertura del año, con <b>${int(cel.google.alc)}</b> usuarios únicos promedio por etapa en YouTube.`,
+      'Medir recordación con un estudio de brand lift en la campaña principal de 2027.',
+      int(cel.meta.alc), 'usuarios alcanzados en Meta'],
     ['Plataformas', C.a,
-      `Meta entregó el <b>${pct(mI / (mI + gI), 0)}</b> de las impresiones con el <b>${pct(mC / (mC + gC), 0)}</b> de la inversión (CPM <b>${usd(mC / mI * 1000)}</b> frente a <b>${usd(gC / gI * 1000)}</b> en Google). En las activaciones, Instagram logra una tasa de interacción de <b>${pct(erIG)}</b> frente a <b>${pct(erFB)}</b> en Facebook. En YouTube, ${ytBest.n} tiene el mejor VTR (<b>${pct(ytBest.vtr)}</b>) con costo por view de <b>${usd(ytBest.cpv, 4)}</b>.`,
-      'Meta como base de cobertura y frecuencia, Instagram para la conversación y YouTube para la historia de marca en video, con piezas cortas y de alto impacto.'],
+      `Meta entregó el <b>${pct(mI / (mI + gI), 0)}</b> de las impresiones con CPM de <b>${usd(mC / mI * 1000)}</b>. Instagram logra <b>${pct(erIG)}</b> de interacción frente a <b>${pct(erFB)}</b> en Facebook.`,
+      'Meta para cobertura, Instagram para conversación y YouTube para la historia de marca en video.',
+      pct(mI / (mI + gI), 0), 'de las impresiones en Meta'],
     ['Audiencias', C.m,
-      `El segmento de 25 a 34 años concentra el <b>${pct(e25.sh)}</b> de las impresiones, con una tasa de interacción de <b>${pct(e25.er)}</b>. Los mayores de 45 años responden entre <b>${pct(erMay[0])}</b> y <b>${pct(erMay[1])}</b>, y las mujeres, con el <b>${pct(fem.sh)}</b> de las impresiones, interactúan <b>${pct(fem.er)}</b> frente a <b>${pct(mas.er)}</b> de los hombres.`,
-      'Mantener 25 a 34 años como núcleo de cobertura y abrir conjuntos dedicados a mujeres y a mayores de 35 años, con mensajes de tradición y momentos en familia.'],
-    ['Ubicaciones', C.t,
-      `Managua concentra el <b>${pct(mga.sh)}</b> de las impresiones de las activaciones; el resto del país suma el <b>${pct(1 - mga.sh, 0)}</b>. ${altos.map((x) => nom(x.n)).join(', ').replace(/, ([^,]*)$/, ' y $1')} registran las tasas de interacción más altas (<b>${altos.map((x) => pct(x.er)).join('</b>, <b>').replace(/, (<b>[^,]*)$/, ' y $1')}</b>)${bajo ? `, mientras ${nom(bajo.n)}, con el <b>${pct(bajo.sh)}</b> de las impresiones, responde <b>${pct(bajo.er)}</b>` : ''}.`,
-      'Asignar inversión regional según respuesta y priorizar departamentos de alta afinidad para las próximas paradas de Toña Sabor y activaciones locales.'],
-    ['Video y estáticos', C.n,
-      `Con el mismo objetivo, el video multiplica la respuesta: en interacción logra <b>${pct(er(F.engV))}</b> frente a <b>${pct(er(F.engS))}</b> de los estáticos, y en alcance <b>${pct(er(F.rchV))}</b> frente a <b>${pct(er(F.rchS))}</b> (Meta incluye las reproducciones en las interacciones). Los estáticos y dinámicas generan <b>${(cpm(F.engS) / cpm(F.engV)).toFixed(1)}</b> veces más comentarios por cada mil impresiones.`,
-      'Video para cobertura, recordación y reproducciones; estáticos y dinámicas para conversación y participación. Cada campaña debe combinar ambos formatos.'],
-    ['Eventos', C.o,
-      `${mu.nombre} sumó <b>${int(mu.meta.imp)}</b> impresiones en Meta en 4 semanas, con CPM de <b>${usd(cpmM(mu))}</b> y frecuencia de <b>${mu.meta.frec.toFixed(1)}</b>; el pico de interacciones se dio ${rango(muPeak[0], muPeak[muPeak.length - 1])}, en la fase decisiva del torneo. Los recaps de conciertos y eventos alcanzan tasas de <b>${pct(Math.min(...recaps), 0)}</b> a <b>${pct(Math.max(...recaps), 0)}</b>. En fechas de evento el CPM sube por la mayor demanda publicitaria (${usd(cpmM(act))} en activaciones y ${usd(cpmM(hip))} en Hípica, frente a ${usd(cpmM(cel))} en la campaña de marca).`,
-      'Reservar inversión para los días clave de cada evento y publicar el recap en las 48 horas siguientes, cuando la audiencia todavía está conectada con el momento.'],
-    ['Días y momentos de consumo', C.r,
-      `De jueves a sábado se concentra el <b>${pct(finde)}</b> de las interacciones, con tasas de <b>${pct(Math.min(...mejores))}</b> a <b>${pct(Math.max(...mejores))}</b> frente a <b>${pct(bajos[0].er)}</b> el ${DIAS[bajos[0].i]}, con un CPM estable entre ${usd(cpmR[0])} y ${usd(cpmR[1])}. ${listaM[0].toUpperCase() + listaM.slice(1)} concentran el <b>${pct(topSh, 0)}</b> de las impresiones del año, en línea con Semana Santa, el Mundial, las fiestas patrias y la temporada de fin de año.`,
-      'Concentrar los picos de inversión de jueves a sábado y construir el calendario 2027 alrededor de los momentos de consumo con mayor respuesta.'],
-    ['Engagement', C.v,
-      `Por campaña, la tasa de interacción en Meta es de ${erC.map((c) => `<b>${pct(c.er)}</b> en ${c.n}`).join(', ').replace(/, ([^,]*)$/, ' y $1')}. Las campañas con contenido de evento y participación superan a las de cobertura masiva, cuyo rol principal es el alcance.`,
-      'Evaluar cada campaña con el KPI de su objetivo: alcance y frecuencia en las de awareness, y tasa de interacción, comentarios y reproducciones en las de engagement.'],
+      `Los usuarios de 18 a 34 años concentran el <b>${pct(shJov)}</b> de las impresiones del año. Los mayores de 45 interactúan <b>${pct(erM45)}</b> con los posts, frente a <b>${pct(erProm)}</b> del promedio.`,
+      'Mantener a los jóvenes como núcleo de cobertura y crear contenido de post para mayores de 45 años.',
+      pct(shJov), 'de impresiones de 18 a 34 años'],
+    ['Formato ganador', C.n,
+      `Con el mismo objetivo, el video logra <b>${pct(er(F.engV))}</b> de interacción frente a <b>${pct(er(F.engS))}</b> de los estáticos. Los estáticos y dinámicas aportan <b>${(cpm(F.engS) / cpm(F.engV)).toFixed(1)}</b> veces más comentarios por cada mil impresiones.`,
+      'Mantener el video como formato principal de las piezas de interacción en 2027.',
+      mult.toFixed(1) + 'x', 'más interacción con video'],
+    ['Innovación por temporada', C.o,
+      `A lo largo de 2026 la pauta acompañó cada temporada con el Mundial, la Hípica, los conciertos, los Astro Awards, el Día de la Cerveza y Toña Sabor. Los recaps alcanzan hasta <b>${pct(Math.max(...recaps), 0)}</b> de interacción.`,
+      'Reservar siempre un presupuesto para eventos y publicar cada recap dentro de las 24 horas siguientes.',
+      pct(Math.max(...recaps), 0), 'de interacción en recaps'],
   ];
 };

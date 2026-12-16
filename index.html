@@ -104,7 +104,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .find .op::before { content: ""; display: block; height: 8px; }
 .find .op b { color: var(--c); }
 .find > p:first-of-type { margin-bottom: 10px; }
-@supports (grid-template-rows: subgrid) { .find { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; } .find .op { margin-top: 0; align-self: start; } }
+.find > .find-k + p { margin-bottom: 10px; }
+@supports (grid-template-rows: subgrid) { .find { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; } .find .op { margin-top: 0; align-self: start; } }
 
 /* Creativos */
 .cres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -209,19 +210,26 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
 .pl.disp .pl-h svg { color: var(--to); }
 .pl-g .w { grid-column: 1 / -1; }
 .plats .pl-g b { font-size: clamp(15px, 1.3vw, 20px); } .pl-g b.t { font-size: 14px; line-height: 1.3; }
-.vist { border-radius: 16px; padding: 20px 24px; color: #fff; display: grid; grid-template-columns: minmax(200px, .7fr) 3.3fr; gap: 18px 24px; align-items: center;
+.vist { border-radius: 16px; padding: 20px 24px; color: #fff; display: grid; grid-template-columns: 1fr; gap: 14px;
   background: linear-gradient(135deg, var(--tv) 0%, var(--tv-d) 70%, var(--tr-d) 100%), var(--rombos); border: 1px solid rgba(242,180,15,.45); box-shadow: 0 12px 28px rgba(0,0,0,.25); }
 .vist-h small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--to); }
-.vist-h h2 { font-size: clamp(20px, 2vw, 26px); font-weight: 900; line-height: 1.15; margin: 6px 0; color: #fff; }
+.vist-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.vist-h small { flex-basis: 100%; }
+.vist-h h2 { font-size: clamp(20px, 2vw, 26px); font-weight: 900; line-height: 1.15; margin: 0; color: #fff; }
 .vist-h p { font-size: 12.5px; color: rgba(255,255,255,.82); margin: 0; }
-.vist-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.vist-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .vist-g div { background: rgba(255,255,255,.08); border: 1px solid rgba(242,180,15,.35); border-radius: 14px; padding: 14px 16px; min-width: 0; }
 .vist-g small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--to); line-height: 1.25; }
 .vist-g b { display: block; font-size: clamp(18px, 1.6vw, 24px); font-weight: 900; margin-top: 6px; color: #fff; }
 .vist-g span { display: block; font-size: 11.5px; color: rgba(255,255,255,.82); margin-top: 3px; }
-@media (max-width: 1180px) { .plats { grid-template-columns: 1fr 1fr !important; } .pl.disp { grid-column: 1 / -1; } .pl.disp .pl-g { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; } .vist { grid-template-columns: 1fr; } }
-@media (max-width: 760px) { .plats { grid-template-columns: 1fr !important; } .pl.disp .pl-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vist-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1180px) { .plats { grid-template-columns: 1fr 1fr !important; } .pl.disp { grid-column: 1 / -1; } .pl.disp .pl-g { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; } }
+@media (max-width: 760px) { .plats { grid-template-columns: 1fr !important; } .pl.disp .pl-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vist-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vist-g div:last-child { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .vist { padding: 16px; } .vist-g { gap: 8px; } .vist-g div { padding: 10px; } .vist-g b { font-size: 16px; } }
+</style>
+<style id="find-k">
+.find-k { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 2px 0 8px; }
+.find-k b { font-size: clamp(24px, 2.2vw, 30px); font-weight: 900; line-height: 1; color: var(--c); }
+.find-k span { font-size: 11.5px; font-weight: 700; color: rgba(40,25,10,.7); }
 </style>
 </head>
 <body>
@@ -281,7 +289,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
 
 <script src="datos.js?v=10"></script>
 <script src="datos26.js?v=4"></script>
-<script src="hallazgos.js?v=3"></script>
+<script src="hallazgos.js?v=5"></script>
 <script>
 (() => {
   const D = window.TA_DATA, R = D.diario, CA = D.campanas;
@@ -390,7 +398,8 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
       <div><small>Impresiones</small><b class="num">${F.int(XT.imp)}</b><span>Meta ${F.M(XM.imp)} · Google ${F.M(XG.imp)}</span></div>
       <div><small>Alcance promedio en Meta</small><b class="num">${F.int(aM)}</b><span>Promedio de ${nM} frentes de pauta; no se suma</span></div>
       <div><small>Usuarios únicos promedio en Google</small><b class="num">${F.int(aG)}</b><span>Promedio de ${nG} frentes de pauta; no se suma</span></div>
-      <div><small>Reproducciones y views</small><b class="num">${F.int(XM.views + XG.views)}</b><span>Meta ${F.M(XM.views)} · YouTube ${F.M(XG.views)}</span></div></div>`;
+      <div><small>Reproducciones y views</small><b class="num">${F.int(XM.views + XG.views)}</b><span>Meta ${F.M(XM.views)} · YouTube ${F.M(XG.views)}</span></div>
+      <div><small>Inversión total del año</small><b class="num">${F.usd(XT.costo)}</b><span>Consumo en plataformas · Meta ${F.usd(XM.costo)} y Google ${F.usd(XG.costo)}</span></div></div>`;
   document.getElementById('plats').innerHTML = `
     <div class="pl meta"><div class="pl-h">${IC.meta}Meta <small>Facebook e Instagram</small></div><div class="pl-g">
       <div><small>Mayor alcance</small><b class="num">${F.int(bM.meta.alc)}</b><span>${esc(bM.nombre)}</span></div><div><small>Impresiones</small><b class="num">${F.int(XM.imp)}</b><span>CPM ${F.usd(XM.costo / XM.imp * 1000)}</span></div>
@@ -447,7 +456,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
       ['Orgullo local', 'var(--e4)', `Toña Sabor conecta con cada ciudad: ${sab.map((x) => `${x.city} <b>${F.pct(x.sh)}</b>`).join(', ')} de las impresiones de su tipo de activación quedan en el propio departamento.`, 'Llevar Toña Sabor a nuevos departamentos con pauta segmentada por zona.'],
       ['Momentos de consumo', 'var(--e3)', `De jueves a sábado se concentra el <b>${F.pct(wa / wt)}</b> de las interacciones de las activaciones, en los días previos y de consumo del fin de semana.`, 'Programar los picos de inversión de jueves a sábado.']
     ];
-    document.getElementById('finds').innerHTML = ((window.HALLAZGOS && window.HALLAZGOS()) || cards).map(([k, c, t, o]) => `<div class="find" style="--c:${c}"><small>${k}</small><p>${t}</p><p class="op"><b>Oportunidad:</b> ${o}</p></div>`).join('');
+    document.getElementById('finds').innerHTML = ((window.HALLAZGOS && window.HALLAZGOS()) || cards).map(([k, c, t, o, n, l]) => `<div class="find" style="--c:${c}"><small>${k}</small>${n ? `<div class="find-k"><b>${n}</b><span>${l}</span></div>` : ''}<p>${t}</p><p class="op"><b>Oportunidad:</b> ${o}</p></div>`).join('');
   }
 
   // Creativos destacados: Meta de todas las campañas (una tarjeta por pieza) y los videos más vistos en YouTube
