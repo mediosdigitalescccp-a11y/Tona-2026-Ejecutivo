@@ -164,7 +164,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .cp-m { background: #fff; border-radius: 10px; padding: 8px 10px; display: grid; flex: 1; }
 .cp-m span { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
 .cp-m span svg { height: 14px; width: auto; flex: none; overflow: visible; }
-.cp-m.meta span { color: #1877f2; } .cp-m.google span { color: #d0201b; } .cp-m.off { background: rgba(255,255,255,.45); align-content: center; } .cp-m.off span { color: var(--muted); }
+.cp-m.meta span { color: #1877f2; } .cp-m.google span { color: #d0201b; } .cp-m.disp span { color: #0b7a3a; } .cp-m.off { background: rgba(255,255,255,.45); align-content: center; } .cp-m.off span { color: var(--muted); }
 .cp-m b { font-size: 18px; font-weight: 900; margin-top: 2px; }
 .cp-m small { font-size: 10.5px; color: var(--muted); }
 .cp-m em { display: block; font-style: normal; font-size: 11px; font-weight: 700; margin-top: 3px; }
@@ -288,7 +288,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
 </div>
 
 <script src="datos.js?v=10"></script>
-<script src="datos26.js?v=4"></script>
+<script src="datos26.js?v=5"></script>
 <script src="hallazgos.js?v=5"></script>
 <script>
 (() => {
@@ -414,7 +414,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
       <div><small>Clics</small><b class="num">${F.int(DSP.clics)}</b><span>CTR ${nf(2).format(DSP.clics / DSP.imp * 100)}%</span></div><div><small>Inversión</small><b class="num">${F.usd(DSP.costo)}</b><span>${F.pct1(DSP.costo / XG.costo)} de la inversión en Google</span></div>
       <div class="w"><small>Campaña activa</small><b class="t">${esc(DSP.camp)}</b><span>${rg(DSP.desde, DSP.hasta)} · única activación de Display en el año</span></div></div></div>` : ''}`;
   document.getElementById('camps').innerHTML = XC.map((c) => `<div class="cp" style="--c:${XCOL[c.id]}"><b>${esc(c.nombre)}</b><small>${rg(c.desde, c.hasta)}</small>${['meta', 'google'].map((k) => c[k]
-    ? `<div class="cp-m ${k}"><span>${IC[k]}${k === 'meta' ? 'Meta' : 'Google'}</span><b class="num">${F.int(c[k].alc)}</b><small>${aL(c[k], k)}</small>${c[k].disp_alc ? `<small>Display: <strong style="font-weight:800;color:var(--ink)">${F.int(c[k].disp_alc)}</strong> usuarios únicos (una etapa)</small>` : ''}${c[k].disp_alc && DSP ? `<em>YouTube: ${F.M(c[k].imp - DSP.imp)} imp. · ${F.usd(c[k].costo - DSP.costo)}</em><em>Display: ${F.M(DSP.imp)} imp. · ${F.usd(DSP.costo)}</em>` : `<em>${F.M(c[k].imp)} imp. · ${F.usd(c[k].costo)}</em>`}</div>`
+    ? `<div class="cp-m ${k}"><span>${IC[k]}${k === 'meta' ? 'Meta' : 'Google'}</span><b class="num">${F.int(c[k].alc)}</b><small>${aL(c[k], k)}</small>${c[k].disp_alc && DSP ? `<em>${F.M(c[k].imp - DSP.imp)} imp. · ${F.usd(c[k].costo - DSP.costo)}</em></div><div class="cp-m disp"><span><svg viewBox="0 0 24 20" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 18.5h8M12 14.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Display</span><b class="num">${F.int(c[k].disp_alc)}</b><small>usuarios únicos (una etapa)</small><em>${F.M(DSP.imp)} imp. · ${F.usd(DSP.costo)}</em>` : `<em>${F.M(c[k].imp)} imp. · ${F.usd(c[k].costo)}</em>`}</div>`
     : `<div class="cp-m off"><span>${IC[k]}Google</span><small>Solo pauta en Meta</small></div>`).join('')}</div>`).join('');
   // Inversión por mes (barras apiladas por campaña)
   {
