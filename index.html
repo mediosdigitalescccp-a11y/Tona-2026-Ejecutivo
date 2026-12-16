@@ -202,6 +202,27 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
 .conf svg { color: var(--tr) !important; }
 .pl.google .pl-h svg path { fill: #c8102e !important; }
 </style>
+<style id="t26-plats">
+.plats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.pl { display: flex; flex-direction: column; } .pl .pl-g { flex: 1; grid-auto-rows: 1fr; }
+.pl.disp { background: linear-gradient(135deg, var(--tv) 0%, var(--tv-d) 100%), var(--rombos) !important; border: 1px solid rgba(242,180,15,.4); }
+.pl.disp .pl-h svg { color: var(--to); }
+.pl-g .w { grid-column: 1 / -1; }
+.plats .pl-g b { font-size: clamp(15px, 1.3vw, 20px); } .pl-g b.t { font-size: 14px; line-height: 1.3; }
+.vist { border-radius: 16px; padding: 20px 24px; color: #fff; display: grid; grid-template-columns: minmax(200px, .7fr) 3.3fr; gap: 18px 24px; align-items: center;
+  background: linear-gradient(135deg, var(--tv) 0%, var(--tv-d) 70%, var(--tr-d) 100%), var(--rombos); border: 1px solid rgba(242,180,15,.45); box-shadow: 0 12px 28px rgba(0,0,0,.25); }
+.vist-h small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--to); }
+.vist-h h2 { font-size: clamp(20px, 2vw, 26px); font-weight: 900; line-height: 1.15; margin: 6px 0; color: #fff; }
+.vist-h p { font-size: 12.5px; color: rgba(255,255,255,.82); margin: 0; }
+.vist-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.vist-g div { background: rgba(255,255,255,.08); border: 1px solid rgba(242,180,15,.35); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.vist-g small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--to); line-height: 1.25; }
+.vist-g b { display: block; font-size: clamp(18px, 1.6vw, 24px); font-weight: 900; margin-top: 6px; color: #fff; }
+.vist-g span { display: block; font-size: 11.5px; color: rgba(255,255,255,.82); margin-top: 3px; }
+@media (max-width: 1180px) { .plats { grid-template-columns: 1fr 1fr !important; } .pl.disp { grid-column: 1 / -1; } .pl.disp .pl-g { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; } .vist { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .plats { grid-template-columns: 1fr !important; } .pl.disp .pl-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vist-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .vist { padding: 16px; } .vist-g { gap: 8px; } .vist-g div { padding: 10px; } .vist-g b { font-size: 16px; } }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -216,6 +237,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
     </div>
   </header>
 
+  <section class="vist mt" id="vistazo" aria-label="Resultados del año de un vistazo"></section>
   <section class="plats mt" id="plats" aria-label="Toña 2026 por plataforma"></section>
 
   <section class="box mt" aria-label="Resultados por campaña">
@@ -232,7 +254,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
   <section class="kpis" id="kpis" aria-label="Métricas principales de las activaciones"></section>
 
   <section class="box mt" aria-label="Resultados por activación">
-    <h2 class="st">Resultados por activación <small>El alcance es el promedio de las campañas de cada activación; no se suma entre campañas</small></h2>
+    <h2 class="st">Resultados por activación <small>El alcance es el promedio de los tipos de cada activación; no se suma entre ellos</small></h2>
     <div class="acts" id="acts"></div>
   </section>
 
@@ -257,8 +279,8 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
   <footer class="box conf mt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Información confidencial.</b> Elaborado por CCCP UM Nicaragua para Toña. Uso interno; no distribuir sin autorización.</span></footer>
 </div>
 
-<script src="datos.js?v=9"></script>
-<script src="datos26.js?v=3"></script>
+<script src="datos.js?v=10"></script>
+<script src="datos26.js?v=4"></script>
 <script src="hallazgos.js?v=3"></script>
 <script>
 (() => {
@@ -293,7 +315,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
 
   // KPIs (alcance primero)
   const kp = [
-    ['Alcance promedio por campaña', F.int(G.alc), `Frecuencia promedio ${F.d2(G.frec)} · no se suma entre campañas`, 'var(--e1)'],
+    ['Alcance promedio por tipo de activación', F.int(G.alc), `Frecuencia promedio ${F.d2(G.frec)} · no se suma entre tipos de activación`, 'var(--e1)'],
     ['Mayor alcance', F.int(top.alcance), `${esc(top.nombre)} · ${rg(top.desde, top.hasta)}`, 'var(--e2)'],
     ['Impresiones', F.int(G.imp), 'Facebook e Instagram', 'var(--e4)'],
     ['Interacciones', F.int(G.inter), `Tasa de interacción ${F.pct1(G.inter / G.imp)}`, 'var(--e5)'],
@@ -304,13 +326,13 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
 
   // Activaciones
   const AT = ET.map((e) => ({ ...e, t: T(campsOf(e.id)) }));
-  document.getElementById('acts').innerHTML = AT.map((e) => `<div class="act" style="--c:${e.c}"><div class="act-h"><i>${e.n}</i><div><b>${e.nombre}</b><small>${rg(e.t.desde, e.t.hasta)} · ${e.t.n} ${e.t.n === 1 ? 'campaña' : 'campañas'}</small></div></div>
+  document.getElementById('acts').innerHTML = AT.map((e) => `<div class="act" style="--c:${e.c}"><div class="act-h"><i>${e.n}</i><div><b>${e.nombre}</b><small>${rg(e.t.desde, e.t.hasta)} · ${e.t.n} ${e.t.n === 1 ? 'tipo de activación' : 'tipos de activación'}</small></div></div>
     <div class="act-a"><small>${e.t.n === 1 ? 'Alcance' : 'Alcance promedio'}</small><b class="num">${F.int(e.t.alc)}</b></div><dl><dt>Impresiones</dt><dd class="num">${F.int(e.t.imp)}</dd><dt>Interacciones</dt><dd class="num">${F.int(e.t.inter)}</dd><dt>Tasa de interacción</dt><dd class="num">${F.pct1(e.t.inter / e.t.imp)}</dd><dt>Inversión</dt><dd class="num">${F.usd(e.t.costo)}</dd><dt>CPM</dt><dd class="num">${F.usd(e.t.costo / e.t.imp * 1000)}</dd></dl></div>`).join('');
 
   // Gráfico 1: alcance promedio por activación
   {
     const box = document.getElementById('c-alc'), mx = Math.max(...AT.map((e) => e.t.alc)), tip = tipFor(box.parentNode);
-    box.innerHTML = [...AT].sort((a, b) => b.t.alc - a.t.alc).map((e) => `<div class="hb-r" data-id="${e.id}" style="--c:${e.c}"><span>${e.nombre}<small>${e.t.n} ${e.t.n === 1 ? 'campaña' : 'campañas'}</small></span><div class="hb-t"><i data-w="${e.t.alc / mx * 100}"></i><b class="num">${F.int(e.t.alc)}</b></div></div>`).join('');
+    box.innerHTML = [...AT].sort((a, b) => b.t.alc - a.t.alc).map((e) => `<div class="hb-r" data-id="${e.id}" style="--c:${e.c}"><span>${e.nombre}<small>${e.t.n} ${e.t.n === 1 ? 'tipo de activación' : 'tipos de activación'}</small></span><div class="hb-t"><i data-w="${e.t.alc / mx * 100}"></i><b class="num">${F.int(e.t.alc)}</b></div></div>`).join('');
     box.querySelectorAll('.hb-r').forEach((r) => { const e = AT.find((x) => x.id === r.dataset.id);
       r.addEventListener('mousemove', (ev) => tip.show(ev, `<b>${e.nombre}</b><br>Alcance promedio: ${F.int(e.t.alc)}<br>Frecuencia promedio: ${F.d2(e.t.frec)}<br>${campsOf(e.id).map((c) => esc(c.nombre.replace(e.nombre + ' · ', '')) + ': ' + F.int(c.alcance)).join('<br>')}`));
       r.addEventListener('mouseleave', () => tip.hide()); });
@@ -358,15 +380,29 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
     google: '<svg viewBox="0 0 28 20" aria-hidden="true"><rect x="1" y="1" width="26" height="18" rx="5" fill="currentColor"/><path d="M11.5 6v8l6.5-4z" fill="#fff"/></svg>' };
   const xs = (can) => { const rs = XR.filter((r) => r.canal === can); return { imp: sum(rs, 'imp'), inter: sum(rs, 'inter'), views: sum(rs, 'views'), clics: sum(rs, 'clics'), costo: sum(rs, 'costo') }; };
   const XM = xs('Meta'), XG = xs('Google'), bM = [...XC].sort((a, b) => b.meta.alc - a.meta.alc)[0], bG = [...XC].filter((c) => c.google).sort((a, b) => b.google.alc - a.google.alc)[0];
-  const aL = (t, k) => (k === 'google' ? 'usuarios únicos' + (t.alc_tipo === 'etapa' ? ' YouTube' : '') : 'alcance') + (t.alc_tipo === 'mensual' ? ' promedio mensual' : t.alc_tipo === 'promedio' ? ' promedio por campaña' : t.alc_tipo === 'etapa' ? ' promedio por etapa' : '');
+  const aL = (t, k) => (k === 'google' ? 'usuarios únicos' + (t.alc_tipo === 'etapa' ? ' YouTube' : '') : 'alcance') + (t.alc_tipo === 'mensual' ? ' promedio mensual' : t.alc_tipo === 'promedio' ? ' promedio por tipo de activación' : t.alc_tipo === 'etapa' ? ' promedio por etapa' : '');
+  const XT = { imp: XM.imp + XG.imp, costo: XM.costo + XG.costo }, DSP = X.display;
+  const avgA = (k) => { const cs = XC.filter((c) => c[k]); return [cs.reduce((x, c) => x + c[k].alc, 0) / cs.length, cs.length]; };
+  const [aM, nM] = avgA('meta'), [aG, nG] = avgA('google');
+  document.getElementById('vistazo').innerHTML = `<div class="vist-h"><small>Toña 2026 · Meta y Google</small><h2>Resultados del año de un vistazo</h2><p>${rg(XR[0].fecha, X.actualizado)} · ${XC.length} frentes de pauta</p></div>
+    <div class="vist-g">
+      <div><small>Impresiones</small><b class="num">${F.int(XT.imp)}</b><span>Meta ${F.M(XM.imp)} · Google ${F.M(XG.imp)}</span></div>
+      <div><small>Alcance promedio en Meta</small><b class="num">${F.int(aM)}</b><span>Promedio de ${nM} frentes de pauta; no se suma</span></div>
+      <div><small>Usuarios únicos promedio en Google</small><b class="num">${F.int(aG)}</b><span>Promedio de ${nG} frentes de pauta; no se suma</span></div>
+      <div><small>Reproducciones y views</small><b class="num">${F.int(XM.views + XG.views)}</b><span>Meta ${F.M(XM.views)} · YouTube ${F.M(XG.views)}</span></div></div>`;
   document.getElementById('plats').innerHTML = `
     <div class="pl meta"><div class="pl-h">${IC.meta}Meta <small>Facebook e Instagram</small></div><div class="pl-g">
       <div><small>Mayor alcance</small><b class="num">${F.int(bM.meta.alc)}</b><span>${esc(bM.nombre)}</span></div><div><small>Impresiones</small><b class="num">${F.int(XM.imp)}</b><span>CPM ${F.usd(XM.costo / XM.imp * 1000)}</span></div>
-      <div><small>Interacciones</small><b class="num">${F.int(XM.inter)}</b><span>Tasa ${F.pct1(XM.inter / XM.imp)}</span></div><div><small>Inversión</small><b class="num">${F.usd(XM.costo)}</b><span>${F.int(XM.views)} reproducciones</span></div></div></div>
+      <div><small>Interacciones</small><b class="num">${F.int(XM.inter)}</b><span>Tasa ${F.pct1(XM.inter / XM.imp)}</span></div><div><small>Inversión</small><b class="num">${F.usd(XM.costo)}</b><span>${F.pct1(XM.costo / XT.costo)} de la inversión del año</span></div>
+      <div class="w"><small>Reproducciones de video</small><b class="num">${F.int(XM.views)}</b><span>Facebook e Instagram, en el año</span></div></div></div>
     <div class="pl google"><div class="pl-h">${IC.google}Google <small>YouTube y Display</small></div><div class="pl-g">
       <div><small>Mayor alcance (usuarios únicos)</small><b class="num">${F.int(bG.google.alc)}</b><span>${esc(bG.nombre)}${bG.google.alc_tipo === 'etapa' ? ' · YouTube, promedio por etapa' : ''}</span></div><div><small>Impresiones</small><b class="num">${F.int(XG.imp)}</b><span>CPM ${F.usd(XG.costo / XG.imp * 1000)}</span></div>
-      <div><small>Views</small><b class="num">${F.int(XG.views)}</b><span>Costo por view $${nf(4).format(XG.costo / XG.views)}</span></div><div><small>Inversión</small><b class="num">${F.usd(XG.costo)}</b><span>${F.int(XG.clics)} clics</span></div></div></div>
-    <div class="pl tot"><small>Total Toña 2026 · Meta y Google</small><b class="num">${F.int(XM.imp + XG.imp)}</b><span>impresiones</span><b class="num">${F.usd(XM.costo + XG.costo)}</b><span>inversión en plataforma · CPM ${F.usd((XM.costo + XG.costo) / (XM.imp + XG.imp) * 1000)}</span></div>`;
+      <div><small>Views</small><b class="num">${F.int(XG.views)}</b><span>Costo por view $${nf(4).format(XG.costo / XG.views)}</span></div><div><small>Inversión</small><b class="num">${F.usd(XG.costo)}</b><span>${F.pct1(XG.costo / XT.costo)} de la inversión del año</span></div>
+      <div class="w"><small>Clics</small><b class="num">${F.int(XG.clics)}</b><span>CTR ${nf(2).format(XG.clics / XG.imp * 100)}% · YouTube y Display</span></div></div></div>
+    ${DSP ? `<div class="pl disp"><div class="pl-h"><svg viewBox="0 0 24 20" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 18.5h8M12 14.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Display <small>Google Display Network</small></div><div class="pl-g">
+      <div><small>Usuarios únicos</small><b class="num">${F.int(DSP.alc)}</b><span>Frecuencia ${F.d2(DSP.frec)}</span></div><div><small>Impresiones</small><b class="num">${F.int(DSP.imp)}</b><span>CPM ${F.usd(DSP.costo / DSP.imp * 1000)}</span></div>
+      <div><small>Clics</small><b class="num">${F.int(DSP.clics)}</b><span>CTR ${nf(2).format(DSP.clics / DSP.imp * 100)}%</span></div><div><small>Inversión</small><b class="num">${F.usd(DSP.costo)}</b><span>${F.pct1(DSP.costo / XG.costo)} de la inversión en Google</span></div>
+      <div class="w"><small>Campaña activa</small><b class="t">${esc(DSP.camp)}</b><span>${rg(DSP.desde, DSP.hasta)} · única activación de Display en el año</span></div></div></div>` : ''}`;
   document.getElementById('camps').innerHTML = XC.map((c) => `<div class="cp" style="--c:${XCOL[c.id]}"><b>${esc(c.nombre)}</b><small>${rg(c.desde, c.hasta)}</small>${['meta', 'google'].map((k) => c[k]
     ? `<div class="cp-m ${k}"><span>${IC[k]}${k === 'meta' ? 'Meta' : 'Google'}</span><b class="num">${F.int(c[k].alc)}</b><small>${aL(c[k], k)}</small>${c[k].disp_alc ? `<small>Display: <strong style="font-weight:800;color:var(--ink)">${F.int(c[k].disp_alc)}</strong> usuarios únicos (una etapa)</small>` : ''}<em>${F.M(c[k].imp)} imp. · ${F.usd(c[k].costo)}</em></div>`
     : `<div class="cp-m off"><span>${IC[k]}Google</span><small>Solo pauta en Meta</small></div>`).join('')}</div>`).join('');
@@ -407,7 +443,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
       (() => { const c = XC.find((x) => x.id === 'mundial'); return ['Eventos deportivos', '#13808f', `En 4 semanas, ${esc(c.nombre)} llegó a <b>${F.int(c.meta.alc)}</b> usuarios en Meta con un CPM de <b>${F.usd(c.meta.cpm)}</b> y <b>${F.int(c.google.alc)}</b> usuarios únicos en YouTube.`, 'Planificar desde el inicio los grandes eventos deportivos con promociones, quiniela y contenido en video.']; })(),
       ['Meta y Google', '#1877f2', `Meta concentra el <b>${F.pct(XM.imp / (XM.imp + XG.imp))}</b> de las impresiones con un CPM de <b>${F.usd(XM.costo / XM.imp * 1000)}</b>; Google suma <b>${F.int(XG.views)}</b> views a $${nf(4).format(XG.costo / XG.views)} por view.`, 'Meta para la cobertura y la conversación; YouTube para la historia de marca en video.'],
       ['Conversación', 'var(--e5)', `En las activaciones, las campañas de interacción logran una tasa de <b>${F.pct1(erOf(eng))}</b>, frente a ${F.pct1(erOf(rch))} de las de alcance. ${esc(bestEng.nombre)} lidera con <b>${F.pct1(er(bestEng))}</b>.`, 'Sostener el boost de contenido mensual con recaps y videos de cada activación.'],
-      ['Orgullo local', 'var(--e4)', `Toña Sabor conecta con cada ciudad: ${sab.map((x) => `${x.city} <b>${F.pct(x.sh)}</b>`).join(', ')} de las impresiones de su campaña quedan en el propio departamento.`, 'Llevar Toña Sabor a nuevos departamentos con pauta segmentada por zona.'],
+      ['Orgullo local', 'var(--e4)', `Toña Sabor conecta con cada ciudad: ${sab.map((x) => `${x.city} <b>${F.pct(x.sh)}</b>`).join(', ')} de las impresiones de su tipo de activación quedan en el propio departamento.`, 'Llevar Toña Sabor a nuevos departamentos con pauta segmentada por zona.'],
       ['Momentos de consumo', 'var(--e3)', `De jueves a sábado se concentra el <b>${F.pct(wa / wt)}</b> de las interacciones de las activaciones, en los días previos y de consumo del fin de semana.`, 'Programar los picos de inversión de jueves a sábado.']
     ];
     document.getElementById('finds').innerHTML = ((window.HALLAZGOS && window.HALLAZGOS()) || cards).map(([k, c, t, o]) => `<div class="find" style="--c:${c}"><small>${k}</small><p>${t}</p><p class="op"><b>Oportunidad:</b> ${o}</p></div>`).join('');
