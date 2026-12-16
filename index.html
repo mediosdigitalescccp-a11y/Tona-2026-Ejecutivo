@@ -167,7 +167,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .cp-m.meta span { color: #1877f2; } .cp-m.google span { color: #d0201b; } .cp-m.off { background: rgba(255,255,255,.45); align-content: center; } .cp-m.off span { color: var(--muted); }
 .cp-m b { font-size: 18px; font-weight: 900; margin-top: 2px; }
 .cp-m small { font-size: 10.5px; color: var(--muted); }
-.cp-m em { font-style: normal; font-size: 11px; font-weight: 700; margin-top: 3px; }
+.cp-m em { display: block; font-style: normal; font-size: 11px; font-weight: 700; margin-top: 3px; }
 .charts2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--gap); }
 .gb { display: grid; gap: 10px; }
 .gb-r { display: grid; grid-template-columns: 118px 1fr; gap: 10px; align-items: center; }
@@ -393,11 +393,11 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
   const YT = DSP ? { imp: XG.imp - DSP.imp, clics: XG.clics - DSP.clics, costo: XG.costo - DSP.costo, views: XG.views } : XG;
   const avgA = (k) => { const cs = XC.filter((c) => c[k]); return [cs.reduce((x, c) => x + c[k].alc, 0) / cs.length, cs.length]; };
   const [aM, nM] = avgA('meta'), [aG, nG] = avgA('google');
-  document.getElementById('vistazo').innerHTML = `<div class="vist-h"><small>Toña 2026 · Meta y Google</small><h2>Resultados del año de un vistazo</h2><p>${rg(XR[0].fecha, X.actualizado)} · ${XC.length} frentes de pauta</p></div>
+  document.getElementById('vistazo').innerHTML = `<div class="vist-h"><small>Toña 2026 · Meta y Google</small><h2>Resultados del año de un vistazo</h2><p>${rg(XR[0].fecha, X.actualizado)} · 4 campañas y activaciones de marca</p></div>
     <div class="vist-g">
       <div><small>Impresiones</small><b class="num">${F.int(XT.imp)}</b><span>Meta ${F.M(XM.imp)} · Google ${F.M(XG.imp)}</span></div>
-      <div><small>Alcance promedio en Meta</small><b class="num">${F.int(aM)}</b><span>Promedio de ${nM} frentes de pauta; no se suma</span></div>
-      <div><small>Usuarios únicos promedio en Google</small><b class="num">${F.int(aG)}</b><span>Promedio de ${nG} frentes de pauta; no se suma</span></div>
+      <div><small>Alcance promedio por campaña en Meta</small><b class="num">${F.int(aM)}</b><span>Promedio de las 4 campañas y las activaciones de marca; no se suma</span></div>
+      <div><small>Usuarios únicos promedio por campaña en YouTube</small><b class="num">${F.int(aG)}</b><span>Promedio de las ${nG} campañas con YouTube; no se suma</span></div>
       <div><small>Reproducciones y views</small><b class="num">${F.int(XM.views + XG.views)}</b><span>Meta ${F.M(XM.views)} · YouTube ${F.M(XG.views)}</span></div>
       <div><small>Inversión total del año</small><b class="num">${F.usd(XT.costo)}</b><span>Consumo en plataformas · Meta ${F.usd(XM.costo)} y Google ${F.usd(XG.costo)}</span></div></div>`;
   document.getElementById('plats').innerHTML = `
@@ -414,7 +414,7 @@ h2.div { background: linear-gradient(120deg, var(--tr) 0%, var(--tr-d) 55%, var(
       <div><small>Clics</small><b class="num">${F.int(DSP.clics)}</b><span>CTR ${nf(2).format(DSP.clics / DSP.imp * 100)}%</span></div><div><small>Inversión</small><b class="num">${F.usd(DSP.costo)}</b><span>${F.pct1(DSP.costo / XG.costo)} de la inversión en Google</span></div>
       <div class="w"><small>Campaña activa</small><b class="t">${esc(DSP.camp)}</b><span>${rg(DSP.desde, DSP.hasta)} · única activación de Display en el año</span></div></div></div>` : ''}`;
   document.getElementById('camps').innerHTML = XC.map((c) => `<div class="cp" style="--c:${XCOL[c.id]}"><b>${esc(c.nombre)}</b><small>${rg(c.desde, c.hasta)}</small>${['meta', 'google'].map((k) => c[k]
-    ? `<div class="cp-m ${k}"><span>${IC[k]}${k === 'meta' ? 'Meta' : 'Google'}</span><b class="num">${F.int(c[k].alc)}</b><small>${aL(c[k], k)}</small>${c[k].disp_alc ? `<small>Display: <strong style="font-weight:800;color:var(--ink)">${F.int(c[k].disp_alc)}</strong> usuarios únicos (una etapa)</small>` : ''}<em>${F.M(c[k].imp)} imp. · ${F.usd(c[k].costo)}</em></div>`
+    ? `<div class="cp-m ${k}"><span>${IC[k]}${k === 'meta' ? 'Meta' : 'Google'}</span><b class="num">${F.int(c[k].alc)}</b><small>${aL(c[k], k)}</small>${c[k].disp_alc ? `<small>Display: <strong style="font-weight:800;color:var(--ink)">${F.int(c[k].disp_alc)}</strong> usuarios únicos (una etapa)</small>` : ''}${c[k].disp_alc && DSP ? `<em>YouTube: ${F.M(c[k].imp - DSP.imp)} imp. · ${F.usd(c[k].costo - DSP.costo)}</em><em>Display: ${F.M(DSP.imp)} imp. · ${F.usd(DSP.costo)}</em>` : `<em>${F.M(c[k].imp)} imp. · ${F.usd(c[k].costo)}</em>`}</div>`
     : `<div class="cp-m off"><span>${IC[k]}Google</span><small>Solo pauta en Meta</small></div>`).join('')}</div>`).join('');
   // Inversión por mes (barras apiladas por campaña)
   {
